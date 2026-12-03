@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
+import { site } from "@/lib/site";
 
 export const runtime = "nodejs";
+
+const DEFAULT_FROM = "Balzee Contact <onboarding@resend.dev>";
 
 type Payload = {
   name?: unknown;
@@ -47,46 +50,56 @@ export async function POST(request: Request) {
     return NextResponse.json({ errors }, { status: 422 });
   }
 
-  const submission = {
-    name,
-    email,
-    company,
-    service,
-    message,
-    receivedAt: new Date().toISOString(),
-  };
+  // Uses the same Resend setup as /api/onboarding. ONBOARDING_TO and
+  // ONBOARDING_FROM are optional overrides shared by both forms.
+  const failed = () =>
+    NextResponse.json(
+      {
+        error: `Your message couldn't be delivered. Please email me at ${site.email} instead.`,
+      },
+      { status: 502 },
+    );
 
-  /**
-   * Set CONTACT_WEBHOOK_URL in your environment to forward submissions to an
-   * email service, form backend or automation (Formspree, Zapier, Make, n8n…).
-   * Without it, submissions are only logged on the server.
-   */
-  const webhook = process.env.CONTACT_WEBHOOK_URL;
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  if (!apiKey) {
+    console.error("[contact] RESEND_API_KEY is not set; message not delivered");
+    return failed();
+  }
 
-  if (webhook) {
-    try {
-      const response = await fetch(webhook, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(submission),
-      });
+  const text = [
+    `Name: ${name}`,
+    `Email: ${email}`,
+    company && `Company: ${company}`,
+    service && `Service: ${service}`,
+    `\n${message}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
 
-      if (!response.ok) {
-        console.error("[contact] webhook responded", response.status);
-        return NextResponse.json(
-          { error: "Message could not be delivered. Please email me directly." },
-          { status: 502 },
-        );
-      }
-    } catch (error) {
-      console.error("[contact] webhook failed", error);
-      return NextResponse.json(
-        { error: "Message could not be delivered. Please email me directly." },
-        { status: 502 },
-      );
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: process.env.ONBOARDING_FROM?.trim() || DEFAULT_FROM,
+        to: [process.env.ONBOARDING_TO?.trim() || site.email],
+        reply_to: email,
+        subject: `Contact form: ${name.replace(/\s+/g, " ")}`,
+        text,
+      }),
+    });
+
+    if (!response.ok) {
+      const detail = await response.text().catch(() => "");
+      console.error("[contact] resend responded", response.status, detail);
+      return failed();
     }
-  } else {
-    console.info("[contact] submission received (no webhook configured)", submission);
+  } catch (error) {
+    console.error("[contact] resend request failed", error);
+    return failed();
   }
 
   return NextResponse.json({ ok: true });
