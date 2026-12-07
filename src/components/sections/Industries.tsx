@@ -8,7 +8,7 @@ export function Industries() {
     <Section id="industries">
       <SectionHeading
         layout="split"
-        index="05"
+        index="06"
         eyebrow="Industries"
         title="Where I already know the playbook."
         description="No ramp-up time explaining your market. These are the spaces I work in every week, with the content formats and follow-up systems each one rewards."

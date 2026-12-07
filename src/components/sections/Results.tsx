@@ -18,10 +18,10 @@ export function Results() {
       <div className="relative">
         <SectionHeading
           layout="centered"
-          index="04"
+          index="05"
           eyebrow="Results"
-          title="Numbers the work actually moved."
-          description="Figures below are indicative of typical engagements and are easy to update as your own results come in."
+          title="What I've actually shipped."
+          description="Output, not projections. Every figure here is work I have delivered."
         />
 
         <Stagger

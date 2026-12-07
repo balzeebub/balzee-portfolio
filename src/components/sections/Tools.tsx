@@ -27,7 +27,7 @@ export function Tools() {
       <div className="grid gap-14 lg:grid-cols-[0.82fr_1.18fr] lg:gap-24">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <SectionHeading
-            index="06"
+            index="07"
             eyebrow="Toolkit"
             title="Fluent in the stack you already use."
             description="No onboarding tax. I plug into your existing tools on day one — and if you don't have a stack yet, I'll set one up that your team can actually maintain."

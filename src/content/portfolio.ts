@@ -46,7 +46,7 @@ export const projects: Project[] = [
     description:
       "A repeatable reel format for high-value listings — cold open on the best room, beat-matched cuts, on-screen specs and an agent sign-off.",
     tags: ["Premiere Pro", "Reels", "Real Estate"],
-    metric: "38s avg. watch time",
+    metric: "Repeatable reel format",
     ratio: "portrait",
     video: "https://youtube.com/shorts/YqXlh7RhfYs?feature=share",
   },
@@ -68,7 +68,7 @@ export const projects: Project[] = [
     description:
       "An educational talking-head video explaining storage options, pricing, and best practices, edited with dynamic captions and clean visuals to keep viewers engaged.",
     tags: ["Colour grade", "Audio clean-up"],
-    metric: "4.1x saves vs. baseline",
+    metric: "Educational explainer",
     ratio: "landscape",
     video: "https://youtube.com/shorts/qQBcT8dVGic",
   },
@@ -81,7 +81,7 @@ export const projects: Project[] = [
     description:
       "End-to-end management across Instagram and Facebook — calendar, publishing, community replies and a monthly performance readout.",
     tags: ["Instagram", "Meta Suite", "Reporting"],
-    metric: "+214% reach in 90 days",
+    metric: "End-to-end channel ownership",
     ratio: "square",
     image: "/portfolio/images/Full-Channel Management.png",
   },
@@ -103,7 +103,7 @@ export const projects: Project[] = [
     description:
       "A two-week comment and DM push targeting local buyer conversations, with saved-reply templates handed over to the team.",
     tags: ["Community", "DM funnel"],
-    metric: "63 qualified DMs",
+    metric: "Two-week sprint",
     ratio: "square",
     image: "/portfolio/images/Engagement Sprint.png",
   },
@@ -127,7 +127,7 @@ export const projects: Project[] = [
     description:
       "Ten-slide carousels breaking down buyer questions into plain language, designed for saves and shares rather than likes.",
     tags: ["Carousel", "Editorial layout"],
-    metric: "2.8x avg. saves",
+    metric: "10-slide carousels",
     ratio: "portrait",
     image: "/portfolio/images/Educational Carousels.png",
   },
@@ -138,7 +138,7 @@ export const projects: Project[] = [
     description:
       "Six creative variants built for split-testing — hook, colour and proof rotated while the layout system stays consistent.",
     tags: ["Meta Ads", "A/B variants"],
-    metric: "-31% cost per lead",
+    metric: "6 ad variants",
     ratio: "landscape",
     image: "/portfolio/images/Paid Ad Creative Set.png",
   },
@@ -151,7 +151,7 @@ export const projects: Project[] = [
     description:
       "A single-purpose page pairing a neighbourhood guide offer with a short form — built to load fast and convert cold traffic.",
     tags: ["Lead magnet", "Copy", "Design"],
-    metric: "11.4% conversion rate",
+    metric: "Lead magnet page",
     ratio: "landscape",
     image: "/portfolio/images/Buyer Lead Capture Page.png",
   },
@@ -162,7 +162,7 @@ export const projects: Project[] = [
     description:
       "Clear offer, transparent pricing tiers and one obvious call to action, wired straight into the client's booking calendar.",
     tags: ["Booking flow", "Pricing"],
-    metric: "2.3x calls booked",
+    metric: "Booking flow",
     ratio: "landscape",
     image: "/portfolio/images/Service Booking Page.png",
   },
@@ -173,11 +173,72 @@ export const projects: Project[] = [
     description:
       "A mobile-first RSVP page with automated reminder emails, replacing the clipboard-at-the-door sign-in sheet.",
     tags: ["Mobile-first", "Automation"],
-    metric: "94% mobile completion",
+    metric: "Mobile-first RSVP",
     ratio: "square",
     image: "/portfolio/images/Open House Registration.png",
   },
    // ---------------------------------------------------------- ai workflow --
+  // Real outputs from systems that run today. The nutrition series is client
+  // work (brand not named); the crypto series and ZentroOS are Bal's own.
+  {
+    title: "AI-Animated Nutrition Series",
+    client: "Wellness brand",
+    category: "AI Workflow",
+    description:
+      "A recurring animated host who explains nutrition science in under a minute. I turn the owner's topic ideas into scripts backed by two or three credible sources, then produce the AI voice, lip sync, motion graphics and captions through a scripted pipeline.",
+    tags: ["AI voice", "Lip sync", "Scripted pipeline"],
+    metric: "20 episodes produced",
+    ratio: "portrait",
+    image: "/portfolio/images/ai-nutrition-coffee.jpg",
+    video: "/portfolio/videos/ai-nutrition-coffee.mp4",
+  },
+  {
+    title: "Nutrition Series: Humor Format",
+    client: "Wellness brand",
+    category: "AI Workflow",
+    description:
+      "Same character and pipeline in a sketch format: a talking snack as the foil, a punchline, then one useful takeaway. One system, several content styles.",
+    tags: ["Character animation", "Comedy", "Captions"],
+    metric: "Education + humor formats",
+    ratio: "portrait",
+    image: "/portfolio/images/ai-nutrition-serving-size.jpg",
+    video: "/portfolio/videos/ai-nutrition-serving-size.mp4",
+  },
+  {
+    title: "AI Crypto-Education Series",
+    client: "Balzeebub (my brand)",
+    category: "AI Workflow",
+    description:
+      "A Taglish crypto-basics series hosted by an illustrated version of me. The narration is an AI clone of my own voice, lip-synced to 36 mouth shapes, with word-timed captions, sound effects and music. The whole toolchain is free to run.",
+    tags: ["Voice cloning", "Lip sync", "Taglish"],
+    metric: "20+ episodes produced",
+    ratio: "portrait",
+    image: "/portfolio/images/ai-crypto-ep001.jpg",
+    video: "/portfolio/videos/ai-crypto-ep001.mp4",
+  },
+  {
+    title: "Crypto Series: Trading From Zero",
+    client: "Balzeebub (my brand)",
+    category: "AI Workflow",
+    description:
+      "Part of a 30-day trading-from-zero calendar. Scripts are researched against a source library, and every diagram animates in time with the narration.",
+    tags: ["Research", "Explainer", "Motion graphics"],
+    metric: "30-day content calendar",
+    ratio: "portrait",
+    image: "/portfolio/images/ai-crypto-candlesticks.jpg",
+    video: "/portfolio/videos/ai-crypto-candlesticks.mp4",
+  },
+  {
+    title: "AI Marketing Operating System",
+    client: "Zentro Visuals (my studio)",
+    category: "AI Workflow",
+    description:
+      "Every Monday, Instagram, Facebook and Google Analytics data is collected into a local database and a weekly report is written automatically, with each figure labelled as platform data, a calculation or an AI interpretation. Nine AI skills cover planning, design, video, SEO and publishing, and each one waits for my approval before anything goes live.",
+    tags: ["Claude", "Meta data", "Python", "Scheduled task"],
+    metric: "Runs every Monday",
+    ratio: "landscape",
+    image: "/portfolio/images/zentro-weekly-report.jpg",
+  },
   {
     title: "AI Workflow",
     client: "Balzeebub",

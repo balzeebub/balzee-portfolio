@@ -49,6 +49,7 @@ export const navLinks = [
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
+  { label: "AI", href: "#ai" },
   { label: "Results", href: "#results" },
   { label: "Testimonials", href: "#testimonials" },
 ] as const;
@@ -58,6 +59,7 @@ export const sectionIds = [
   "about",
   "services",
   "work",
+  "ai",
   "results",
   "industries",
   "tools",

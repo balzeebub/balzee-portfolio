@@ -1,5 +1,5 @@
 /**
- * Placeholder metrics — swap the numbers for your real figures.
+ * Only figures Bal can stand behind: output delivered, not client outcomes.
  * `value` is animated as a count-up, `prefix`/`suffix` are rendered as-is.
  */
 export type Stat = {
@@ -13,11 +13,10 @@ export type Stat = {
 
 export const stats: Stat[] = [
   {
-    value: 214,
-    prefix: "+",
-    suffix: "%",
-    label: "Average reach growth",
-    detail: "Across managed accounts in the first 90 days",
+    value: 5,
+    suffix: "+",
+    label: "Years in marketing",
+    detail: "Content, social media and video for clients",
   },
   {
     value: 500,
@@ -26,17 +25,16 @@ export const stats: Stat[] = [
     detail: "Videos, carousels, graphics and landing pages",
   },
   {
-    value: 20,
+    value: 40,
     suffix: "+",
-    label: "Hours returned weekly",
-    detail: "Time handed back to founders and agents",
+    label: "AI-produced episodes",
+    detail: "Across two animated series, scripted to rendered",
   },
   {
-    value: 4.9,
-    decimals: 1,
-    suffix: "/5",
-    label: "Client satisfaction",
-    detail: "Based on post-engagement feedback",
+    value: 24,
+    suffix: "h",
+    label: "Typical turnaround",
+    detail: "On standard requests, same day for priorities",
   },
 ];
 

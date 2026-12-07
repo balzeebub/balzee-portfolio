@@ -95,7 +95,7 @@ export function Testimonials() {
     <Section id="testimonials" className="bg-ink-sunken/45">
       <SectionHeading
         layout="centered"
-        index="07"
+        index="08"
         eyebrow="Testimonials"
         title="What it's like to work together."
         description="Great work comes from clear communication, consistent execution, and treating every project like it's your own."

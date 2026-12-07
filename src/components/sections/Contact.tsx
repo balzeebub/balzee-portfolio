@@ -52,7 +52,7 @@ export function Contact() {
       <div className="relative">
         <div className="mx-auto max-w-3xl text-center">
           <Reveal>
-            <Eyebrow index="08">Contact</Eyebrow>
+            <Eyebrow index="09">Contact</Eyebrow>
           </Reveal>
           <Reveal delay={0.07}>
             <h2 className="mt-7 text-[clamp(2.375rem,5.6vw,4.25rem)] leading-[1.02] text-gradient">
