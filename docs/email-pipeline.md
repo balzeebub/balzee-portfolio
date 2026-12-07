@@ -60,10 +60,10 @@ Hi {{name}}, the fear I hear most: "nobody else will sound like me." The fix is 
 Bal
 
 ### Monthly (days 30–180, one each)
-Lines in [square brackets] are for you to fill with a real example before turning the automation on. Don't send them with made-up results.
 
-**Monthly 1. Subject: The video format I keep coming back to**
-Hi {{name}}, a quick one this month. The format that has held up best across my own channels and client work is the "one question, one answer" short: open on the question your customer would type into a search bar, answer it in under 40 seconds, end on one next step. It works because it's easy to film in batches and easy to judge (did it answer the question or not?). [Bal: one line on where you used this, e.g. the nutrition explainer series.] Try filming three this week from questions your customers already ask you.
+**Monthly 1. Subject: A small marketing fix you can make this week**
+Preview: Make it easier for potential customers to understand what you offer.
+Hi {{name}}, here's a small marketing task you can do this week: make your main offer easier to understand. Pick one service you want more people to ask about. Look at how you describe it on your website or social media. Does it explain who it's for, what problem it helps with, and what someone should do next? If it only lists the service, try adding those missing details. For example, instead of simply saying "Social Media Management," you could write: "I help busy small business owners stay active online through planned, consistent social media content." Then check whether the next step is obvious. Should someone send you a message, fill out a form, or book a consultation? Make that action easy to find. You don't need to redo your entire website. Start with one offer and make it clearer. Small improvements like this can make it easier for the right people to understand how you can help.
 Bal
 
 **Monthly 2. Subject: The AI tools I actually use (and where I don't)**
@@ -74,8 +74,9 @@ Bal
 Hi {{name}}, set a timer for 15 minutes and open your main social account. 1) Read your bio: would a stranger know what you sell and who it's for? 2) Look at your last 9 posts: how many tell someone what to do next? 3) Find your three best posts of the year: what do they have in common? 4) Check when you last posted. Write down one fix for each. That's your marketing to-do list for the month, and it's usually more useful than any new tactic.
 Bal
 
-**Monthly 4. Subject: Before and after: one edit, what changed**
-Hi {{name}}, this month I want to show rather than tell. [Bal: pick one real piece of content, link or describe the raw version and the edited version, and name the 2–3 changes that mattered, such as cutting the first 5 seconds, adding captions, tightening the hook.] The lesson that applies to almost every video: the first three seconds decide whether anyone sees the rest, so that's where the editing time should go.
+**Monthly 4. Subject: How much time is slipping through the cracks?**
+Preview: A few simple automations can help you stay on top of enquiries and follow-ups.
+Hi {{name}}, running a small business means wearing a lot of hats. Sometimes, a new enquiry comes in while you're busy with a customer, or someone books a call and the reminder gets forgotten. It's easy for these little things to slip through the cracks. That's where automation helps. It takes care of repetitive steps so you spend less time chasing tasks and more time running your business. For example, when someone fills out a contact form on your website, an automatic email can confirm you've received their enquiry and let them know what happens next. You can also set up an automatic reminder before a scheduled call, so both you and the potential customer know when it's coming up. These are simple systems, but they help reduce missed enquiries, forgotten follow-ups, and unnecessary admin. You still handle the personal conversations. Automation just makes sure the important steps don't get overlooked. Have a task you wish would take care of itself? Reply and tell me about it.
 Bal
 
 **Monthly 5. Subject: The one number worth checking weekly**
