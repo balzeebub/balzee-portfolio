@@ -613,6 +613,40 @@ function BookingStep({ answers }: { answers: Answers }) {
     typeof window === "undefined" ? "" : window.location.hostname,
   );
 
+  /* Calendly's embed posts a message when a time is booked. Calendly webhooks
+     need a paid plan, so this is how the site learns about the booking and
+     schedules the day-before and hour-before reminders (see /api/booked). */
+  useEffect(() => {
+    const sent = new Set<string>();
+    function onMessage(event: MessageEvent) {
+      if (event.origin !== "https://calendly.com") return;
+      const data = event.data as {
+        event?: string;
+        payload?: { event?: { uri?: string }; invitee?: { uri?: string } };
+      };
+      if (data?.event !== "calendly.event_scheduled") return;
+      const eventUri = data.payload?.event?.uri;
+      const inviteeUri = data.payload?.invitee?.uri;
+      if (!eventUri || !inviteeUri || sent.has(inviteeUri)) return;
+      sent.add(inviteeUri);
+
+      const post = () =>
+        fetch("/api/booked", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ event: eventUri, invitee: inviteeUri }),
+          keepalive: true,
+        });
+      // One retry: the booking itself is already confirmed by Calendly, so
+      // the visitor never sees this; it only decides whether reminders go out.
+      post()
+        .then((r) => (r.ok || r.status < 500 ? r : post()))
+        .catch(() => post().catch(() => undefined));
+    }
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
+
   const src =
     `${site.calendlyUrl}?embed_type=Inline&hide_gdpr_banner=1` +
     `&background_color=0f0f0f&text_color=ffffff&primary_color=22c55e` +

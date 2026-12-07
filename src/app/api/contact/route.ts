@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { site } from "@/lib/site";
+import { acknowledge } from "@/lib/acknowledge";
 
 export const runtime = "nodejs";
 
@@ -101,6 +102,10 @@ export async function POST(request: Request) {
     console.error("[contact] resend request failed", error);
     return failed();
   }
+
+  // Only reached after Bal has the message. The visitor's acknowledgement and
+  // the PROSPECTS list are best effort and never turn this into a failure.
+  await acknowledge({ kind: "contact", email, name, company });
 
   return NextResponse.json({ ok: true });
 }

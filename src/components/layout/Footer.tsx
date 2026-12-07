@@ -102,7 +102,12 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {site.brand}. All rights reserved.
           </p>
-          <p>{site.name}</p>
+          <p>
+            {site.name} ·{" "}
+            <a href="/privacy" className="underline-offset-4 hover:text-white hover:underline">
+              Privacy
+            </a>
+          </p>
         </div>
       </Container>
     </footer>

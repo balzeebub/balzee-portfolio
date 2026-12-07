@@ -7,6 +7,7 @@ import {
   type Answers,
 } from "@/lib/onboarding";
 import { site } from "@/lib/site";
+import { acknowledge } from "@/lib/acknowledge";
 
 export const runtime = "nodejs";
 
@@ -254,6 +255,10 @@ export async function POST(request: Request) {
       { status: 502 },
     );
   }
+
+  // Only reached after Bal has the answers: acknowledge the visitor and put
+  // them on the PROSPECTS list. Best effort, never a failure for the visitor.
+  await acknowledge({ kind: "intake", email: replyTo, name, business });
 
   return NextResponse.json({ ok: true });
 }
