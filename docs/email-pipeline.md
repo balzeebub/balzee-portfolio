@@ -60,12 +60,31 @@ Hi {{name}}, the fear I hear most: "nobody else will sound like me." The fix is 
 Bal
 
 ### Monthly (days 30–180, one each)
-1. **What actually worked this month**: one tactic from a real project and why it worked.
-2. **The AI tools I really use** (and what I won't use them for).
-3. **A 15-minute marketing audit** you can do on your own account.
-4. **Before and after**: one piece of content, the edit, and what changed.
-5. **The one metric worth checking weekly**, and the ones to ignore.
-6. **Still thinking about handing off your marketing?** A short note with the booking link and an easy "no thanks" unsubscribe.
+Lines in [square brackets] are for you to fill with a real example before turning the automation on. Don't send them with made-up results.
+
+**Monthly 1. Subject: The video format I keep coming back to**
+Hi {{name}}, a quick one this month. The format that has held up best across my own channels and client work is the "one question, one answer" short: open on the question your customer would type into a search bar, answer it in under 40 seconds, end on one next step. It works because it's easy to film in batches and easy to judge (did it answer the question or not?). [Bal: one line on where you used this, e.g. the nutrition explainer series.] Try filming three this week from questions your customers already ask you.
+Bal
+
+**Monthly 2. Subject: The AI tools I actually use (and where I don't)**
+Hi {{name}}, people ask what's in my AI toolkit, so here's the honest version. I use AI for first drafts of scripts and captions, voiceover for explainer content, rough cuts and b-roll ideas, and turning one long piece into several short ones. I don't use it for anything that needs your judgement: what to promise customers, replies to complaints, or final approval of anything public. Every AI draft gets a human edit before it ships. If you're curious what that would look like for your business, just reply and ask.
+Bal
+
+**Monthly 3. Subject: A 15-minute audit of your own account**
+Hi {{name}}, set a timer for 15 minutes and open your main social account. 1) Read your bio: would a stranger know what you sell and who it's for? 2) Look at your last 9 posts: how many tell someone what to do next? 3) Find your three best posts of the year: what do they have in common? 4) Check when you last posted. Write down one fix for each. That's your marketing to-do list for the month, and it's usually more useful than any new tactic.
+Bal
+
+**Monthly 4. Subject: Before and after: one edit, what changed**
+Hi {{name}}, this month I want to show rather than tell. [Bal: pick one real piece of content, link or describe the raw version and the edited version, and name the 2–3 changes that mattered, such as cutting the first 5 seconds, adding captions, tightening the hook.] The lesson that applies to almost every video: the first three seconds decide whether anyone sees the rest, so that's where the editing time should go.
+Bal
+
+**Monthly 5. Subject: The one number worth checking weekly**
+Hi {{name}}, most dashboards show you twenty numbers. The one I'd check every week is how many people took the next step: clicked the link, sent a message, booked a call. Followers, likes and views are useful for spotting what to make more of, but they don't pay the bills on their own. Pick your "next step" number, write it down every Friday, and judge your content by whether it moves.
+Bal
+
+**Monthly 6. Subject: Last one from me, {{name}}**
+Hi {{name}}, this is the last email in this series. If handing off your marketing has been on your mind, I'd be glad to talk it through on a free 30-minute call, no pitch deck, just your situation and what I'd do: {{site}}/book. If now's not the time, no problem at all. You can unsubscribe with the link below, or just ignore this and I won't keep emailing. Thanks for reading these.
+Bal
 
 ### Not a fit
 **Thank-you. Subject: Thanks for the chat, {{name}}**
