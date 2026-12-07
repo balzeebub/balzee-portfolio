@@ -6,36 +6,36 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Check, Loader2, X } from "lucide-react";
 
 /*
- * Opt-in card for the email pipeline. Deliberately not a wall: it appears in
- * the corner once the visitor has shown some interest, never blocks the page,
- * closes with one click and stays closed. Consent is an explicit checkbox,
- * which is what makes the follow-up emails lawful (and keeps them out of spam).
+ * Opt-in card for the email pipeline. Not a wall: it sits in the corner,
+ * never blocks the page and closes with one click. It opens shortly after
+ * every page load as a reminder, until the visitor signs up; closing it only
+ * hides it for that page view. Consent is an explicit checkbox, which is what
+ * makes the follow-up emails lawful (and keeps them out of spam).
  */
 
 const STORAGE_KEY = "balzee:signup";
-const SNOOZE_DAYS = 14;
-const DELAY_MS = 12_000;
+const DELAY_MS = 1_500;
 const HIDDEN_ON = ["/book", "/privacy"];
 
-type Stored = { state: "dismissed" | "subscribed"; at: number };
+type Stored = { state: "subscribed"; at: number };
 
-function readStored(): Stored | null {
+function isSubscribed(): boolean {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as Stored) : null;
+    return raw ? (JSON.parse(raw) as { state?: string }).state === "subscribed" : false;
   } catch {
-    return null;
+    return false;
   }
 }
 
-function store(state: Stored["state"]) {
+function storeSubscribed() {
   try {
     window.localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ state, at: Date.now() } satisfies Stored),
+      JSON.stringify({ state: "subscribed", at: Date.now() } satisfies Stored),
     );
   } catch {
-    /* storage blocked: the card simply may show again next visit */
+    /* storage blocked: the card simply shows again next visit */
   }
 }
 
@@ -50,38 +50,13 @@ export function SignupPopup() {
 
   useEffect(() => {
     if (HIDDEN_ON.some((p) => pathname?.startsWith(p))) return;
-    const stored = readStored();
-    if (stored?.state === "subscribed") return;
-    if (
-      stored?.state === "dismissed" &&
-      Date.now() - stored.at < SNOOZE_DAYS * 24 * 60 * 60 * 1000
-    ) {
-      return;
-    }
-
-    let shown = false;
-    const show = () => {
-      if (shown) return;
-      shown = true;
-      setOpen(true);
-      cleanup();
-    };
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (max > 0 && window.scrollY / max > 0.45) show();
-    };
-    const timer = window.setTimeout(show, DELAY_MS);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    function cleanup() {
-      window.clearTimeout(timer);
-      window.removeEventListener("scroll", onScroll);
-    }
-    return cleanup;
+    if (isSubscribed()) return;
+    const timer = window.setTimeout(() => setOpen(true), DELAY_MS);
+    return () => window.clearTimeout(timer);
   }, [pathname]);
 
   function dismiss() {
     setOpen(false);
-    if (status !== "done") store("dismissed");
   }
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -110,7 +85,7 @@ export function SignupPopup() {
         setError(result.error ?? "Something went wrong. Please try again.");
         return;
       }
-      store("subscribed");
+      storeSubscribed();
       setStatus("done");
     } catch {
       setStatus("error");
