@@ -25,6 +25,7 @@ const spaceGrotesk = localFont({
 import { site } from "@/lib/site";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { SignupPopup } from "@/components/layout/SignupPopup";
 
 const title = `${site.brand} — ${site.role}`;
 
@@ -145,6 +146,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <SignupPopup />
       </body>
     </html>
   );
