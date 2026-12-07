@@ -240,6 +240,17 @@ export const projects: Project[] = [
     image: "/portfolio/images/zentro-weekly-report.jpg",
   },
   {
+    title: "Client Intake & Booking Automation",
+    client: "Balzee (this website)",
+    category: "AI Workflow",
+    description:
+      "When a prospect fills in my intake or contact form, their answers are checked, formatted and emailed to my inbox within seconds, with reply-to set to them. Straight after the intake, my Calendly opens with their name and email already filled in, so booking a call takes one click. If delivery ever fails, the visitor sees an error instead of a fake confirmation.",
+    tags: ["Resend", "Calendly", "Next.js"],
+    metric: "Live on this site",
+    ratio: "landscape",
+    image: "/portfolio/images/intake-automation.jpg",
+  },
+  {
     title: "AI Workflow",
     client: "Balzeebub",
     category: "AI Workflow",
