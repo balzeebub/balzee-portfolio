@@ -122,20 +122,20 @@ export function SignupPopup() {
               </span>
               <p className="mt-4 text-[1.0625rem] text-white">You&apos;re in.</p>
               <p className="mt-2 text-[0.875rem] leading-relaxed text-fg-muted">
-                The first lesson is on its way. If it isn&apos;t in your inbox in a
+                Day one is on its way. If it isn&apos;t in your inbox in a
                 few minutes, check Promotions or Spam.
               </p>
             </div>
           ) : (
             <form onSubmit={onSubmit} noValidate>
               <p className="pr-6 text-[0.75rem] font-medium uppercase tracking-[0.14em] text-accent">
-                Free 2-week email series
+                Free 14-day email series
               </p>
               <p className="mt-2 pr-6 text-[1.0625rem] leading-snug text-white">
                 Get your marketing off your plate, without hiring a team.
               </p>
               <p className="mt-2 text-[0.8125rem] leading-relaxed text-fg-muted">
-                Four short lessons over two weeks, then one useful email a
+                One short marketing tip a day for 14 days, then one useful email a
                 month. Unsubscribe any time.
               </p>
 
@@ -196,7 +196,7 @@ export function SignupPopup() {
                   <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
                   <>
-                    Send me lesson one
+                    Send me day one
                     <ArrowRight className="h-4 w-4" />
                   </>
                 )}

@@ -6,7 +6,7 @@ How leads get in, what they receive, and how to set it up. Brevo (free plan) sto
 
 | Who | How they get in | What they receive | Runs in |
 |---|---|---|---|
-| Visitor | Signup card (bottom corner, after 12 s or half a scroll), ticks the consent box | Lessons 1–4 over two weeks (days 0, 3, 7, 10), then one email a month for six months | Brevo automation "Leads series" |
+| Visitor | Signup card (bottom corner, 1.5 s into every visit until they subscribe), ticks the consent box | Days 1–14, one short email a day, then one email a month for six months | Brevo automation "Leads series" |
 | Fills a form | Contact form or the `/book` questionnaire | Personal acknowledgement right away ("excited to meet you"), added to **Prospects** | Site (`lib/acknowledge.ts`) |
 | Books a call | Picks a time in the Calendly step of `/book` | Reminder 24 h before and 1 h before (Calendly sends its own confirmation) | Site (`/api/booked`) via Brevo scheduled sends |
 | Not a fit after the call | **You** move them to the **Not a fit** list in Brevo | Thank-you email, then the monthly emails for six months | Brevo automation "Not a fit" |
@@ -27,7 +27,7 @@ Steps marked **you** need your accounts or your keys. I can do the rest in your 
 3. **Contacts → Settings → Contact attributes:** add these as *Text*: `SOURCE`, `CONSENT_AT`, `COMPANY`, `MEETING_AT`, `MEETING_EVENT` (`FIRSTNAME` exists already).
 4. **Contacts → Lists:** create `Leads`, `Prospects`, `Booked`, `Not a fit`. Note each list's ID number.
 5. **Automations → Create → Custom workflow**, twice:
-   - **Leads series.** Entry: *contact added to list* `Leads`. Steps: Lesson 1 → wait 3 days → Lesson 2 → wait 4 days → Lesson 3 → wait 3 days → Lesson 4 → wait 20 days → Monthly 1 → wait 30 days → Monthly 2 … → Monthly 6. Exit condition: contact is in `Prospects` or `Booked` (they've raised their hand, so stop the sequence).
+   - **Leads series.** Entry: *contact added to list* `Leads`. Steps: Day 1 → wait 1 day → Day 2 → wait 1 day → … → Day 14 → wait 16 days → Monthly 1 → wait 30 days → Monthly 2 … → Monthly 6. Exit condition: contact is in `Prospects` or `Booked` (they've raised their hand, so stop the sequence).
    - **Not a fit.** Entry: *contact added to list* `Not a fit`. Steps: Thank-you → wait 30 days → Monthly 1 → wait 30 days … → Monthly 6.
 6. **You:** **SMTP & API → API keys → Generate** a key. In Vercel → balzee-portfolio → Settings → Environment Variables (Production), add:
    `BREVO_API_KEY`, `BREVO_SENDER_EMAIL=hello@workwithbalzee.com`, `BREVO_SENDER_NAME=Bal from Balzee`, `BREVO_LIST_LEADS`, `BREVO_LIST_PROSPECTS`, `BREVO_LIST_BOOKED` (the IDs from step 4).
@@ -40,25 +40,210 @@ Until steps 6–7 are done, the signup card shows "Sign-ups are paused" instead 
 
 Write like a person, not a brand: plain text style, one link per email, signed "Bal". Use `{{ contact.FIRSTNAME | default: "there" }}` for the name.
 
-### Leads series
+### Leads series (14 days, one email a day)
 
-**Lesson 1 (day 0). Subject: The 3 marketing jobs you should stop doing yourself**
-Hi {{name}}, thanks for signing up. Over the next two weeks I'll send four short lessons on getting your marketing done without it eating your evenings.
-Lesson 1: most owners I work with spend their marketing hours on three jobs that don't need them: editing video, scheduling posts and replying to routine comments. They need your judgement for maybe 10 minutes a week, not five hours. This week, write down every marketing task you did and how long it took. Circle the ones where your personal input actually mattered. Everything else is a job you can hand off or systemise. Next lesson: turning one video into a week of posts.
-Bal
+#### Understand
 
-**Lesson 2 (day 3). Subject: One video, a week of content**
-Hi {{name}}, the fastest win in marketing is repurposing. One 3-minute video can become a reel, two short clips, a carousel of the key points, a caption-led post and an email. The trick is planning for it: when you film, say three clear points out loud, so each one can stand alone as a clip. I run this as a repeatable system for clients and my own brands, with AI doing the first drafts and a human editing pass before anything ships. Try it with your next video and count how many posts you get. Next: a content calendar that takes two hours a month.
-Bal
+**Day 1. Subject: Why good businesses still get overlooked online**
+Preview: Being good at what you do is only half of it.
+Hi {{name}},
+Thanks for signing up. For the next 14 days I'll send you one short email a day about getting your marketing working properly, without it taking over your week. Each one has a single idea and something small you can do with it.
+Today's idea: being good at what you do isn't enough on its own.
+Plenty of excellent businesses get passed over online, and it's rarely because of the work itself. It's because someone scrolling past can't tell, in a few seconds, what you do, who it's for and why you're the better choice. If they have to work that out, most won't.
+So here's a quick test. Open your website or main social profile and imagine you've never heard of your business. Can you answer these three questions within five seconds?
+- What do they do?
+- Who is it for?
+- Why should I pick them over the next option?
+If any answer is fuzzy, that's where your marketing is leaking. You don't need more content yet. You need those three answers to be obvious.
+Tomorrow: making sure you're attracting the customers you actually want.
 
-**Lesson 3 (day 7). Subject: A content calendar that runs on 2 hours a month**
-Hi {{name}}, consistency beats brilliance. Pick 3–4 content pillars (for example: proof, education, behind the scenes, offers), give each a weekday, and batch a month in one sitting. Fill the calendar with formats you can repeat, not one-off ideas. When the calendar is full, posting becomes a checklist instead of a daily decision. If you want a starting point, reply "calendar" and I'll send you the template I use.
-Bal
+**Day 2. Subject: Are you attracting the right customers?**
+Preview: Marketing gets easier once you know exactly who it's for.
+Hi {{name}},
+A lot of marketing feels hard because it's trying to speak to everyone. When you write for everyone, it ends up meaning very little to anyone.
+The fix is to get specific about who you actually want to work with. Not just anyone who might pay, but the customers you enjoy serving, who value what you do and come back.
+Think of your two or three favourite customers and write down:
+- What kind of business or situation they were in
+- What problem made them reach out
+- What they cared about most when deciding (speed, quality, price, trust)
+- What they said after working with you
+Patterns show up fast. Maybe your best customers are busy owners who value reliability over the lowest price. Maybe they all found you after a bad experience somewhere else.
+That's who your marketing should talk to. Every post, page and email gets easier to write once you're picturing one real person instead of a crowd.
+Tomorrow: your customers are already telling you what to post.
 
-**Lesson 4 (day 10). Subject: Handing off marketing without losing your voice**
-Hi {{name}}, the fear I hear most: "nobody else will sound like me." The fix is writing your voice down once: words you use, words you never use, three posts you love and why. With that, a good assistant (and AI tools) can draft in your voice and you approve in minutes. That's the last lesson. If you'd like to see what handing off your marketing would look like for your business, book a free 30-minute call: {{site}}/book
-Bal
+**Day 3. Subject: Your customers are already telling you what to post**
+Preview: The best content ideas are hiding in your inbox.
+Hi {{name}},
+"What should I post?" is one of the most common marketing questions I hear. The answer is usually sitting in your inbox, your DMs and your phone calls.
+Every question a customer asks is a piece of content waiting to happen. If one person asked it, many others wondered the same thing and never got in touch.
+This week, keep a simple running list of:
+- Questions people ask before they buy
+- Worries or objections they raise
+- Things they're surprised to learn
+- Mistakes you see them make before they come to you
+Each item can become a short post, a video or a section of your website. "How long does this take?" becomes a quick explainer. "Is it worth the price?" becomes a post on what's included and why.
+This kind of content works because it's useful to the people you want to reach, and it shows you understand their situation before they've even spoken to you.
+Tomorrow: why people need a reason to trust you, and how to give them one.
 
+**Day 4. Subject: People need a reason to trust your business**
+Preview: Credibility is built on proof, not promises.
+Hi {{name}},
+Before someone contacts you, they're quietly asking one question: can I trust this business?
+Saying you're reliable or experienced doesn't answer it. Everyone says that. What answers it is proof, and you probably have more of it than you're using.
+A few simple ways to show it:
+- Testimonials and reviews, ideally with a name and a specific result or detail
+- Behind-the-scenes content that shows real people doing real work
+- Your process, so people can see how you work and what to expect
+- Examples of past work, with a line on what the customer needed
+One easy step this week: ask two happy customers for a short review. Most people are glad to help. They just need to be asked, and given a direct link to leave it.
+Then put that proof where people make decisions: your website, your profile and the places you talk about your services.
+That wraps up the first part of this series. Tomorrow we move on to improving how you present your business, starting with features versus value.
+
+#### Improve
+
+**Day 5. Subject: Stop talking about features. Show people the value.**
+Preview: People don't buy services. They buy what changes for them.
+Hi {{name}},
+Most businesses describe what they do. Customers want to know what they get.
+Features are the what: "weekly social media posts", "same-day service", "three revisions included". Value is the so what: what's easier, faster, less stressful or more profitable because of it.
+Here's a simple way to translate one into the other. Take any service you list and add "which means..." to the end.
+- "We manage your social media, which means you stop worrying about what to post every week."
+- "Same-day callouts, which means a problem in the morning is sorted by the evening."
+The second half of each sentence is the part your customer actually cares about. That's the part to lead with.
+Try it with your top three services today. Rewrite each description so it starts with the outcome and then explains how you deliver it. It's a small change, and it usually makes your offer much easier to understand.
+Tomorrow: why showing what happens after someone hires you makes them more likely to do it.
+
+**Day 6. Subject: Show people what happens after they hire you**
+Preview: Uncertainty stops more sales than price does.
+Hi {{name}},
+One of the biggest reasons people hesitate to get in touch isn't price. It's not knowing what happens next.
+What do I need to prepare? How long will it take? Will I be chased for things? Will I know what's going on? When those questions go unanswered, "I'll think about it" is the easy option.
+You can remove most of that uncertainty by simply showing your process. For example:
+- Step 1: a short call to understand what you need
+- Step 2: a clear plan and quote, so you know the cost upfront
+- Step 3: the work, with regular updates
+- Step 4: delivery, review and any changes
+It doesn't need to be fancy. A short section on your website, a carousel post or a quick video walking through it is enough.
+When people can picture working with you, choosing you feels less risky. It also tells them you're organised, which is exactly what most customers are hoping for.
+Tomorrow: the questions your website should answer before anyone has to ask.
+
+**Day 7. Subject: The questions your website should answer before someone contacts you**
+Preview: If they have to ask, some of them won't.
+Hi {{name}},
+Your website is often the last stop before someone decides whether to contact you. If it leaves them with unanswered questions, plenty will leave rather than ask.
+Look at your site and check that it clearly covers:
+- What you offer, in plain words
+- Who it's for (and who it isn't for)
+- Roughly what it costs, or what affects the price
+- How long things usually take
+- What the process looks like
+- Where you work, if location matters
+- How to get in touch, and what happens after they do
+A simple FAQ section goes a long way here. Use the list of customer questions from Day 3 as your starting point.
+You don't have to put everything on one page, but the answers should be easy to find. The goal is that by the time someone contacts you, they already feel fairly confident you're the right fit.
+That makes for better enquiries and shorter conversations, which saves you time as well.
+Tomorrow: making sure local customers can actually find you.
+
+**Day 8. Subject: Are local customers able to find your business?**
+Preview: A few small fixes can make a big difference locally.
+Hi {{name}},
+If you serve customers in a particular area, a lot of them will find you through a quick search on Google or Maps. Showing up there isn't luck. It's mostly about keeping a few things in order.
+Start with these:
+- Claim and complete your Google Business Profile: services, hours, photos and a clear description
+- Keep your business name, address and phone number exactly the same everywhere they appear
+- Ask happy customers for reviews regularly, and reply to them, good or bad
+- Add fresh photos and updates now and then so your profile looks active
+Reviews matter more than most people think. They help you show up, and they're often the first thing a potential customer reads.
+Pick one of these and do it this week. If your profile hasn't been touched in a while, that's probably the place to start.
+That's the end of part two. Tomorrow we look at turning attention into actual customers, starting with giving people a reason to stay connected.
+
+#### Turn attention into customers
+
+**Day 9. Subject: Give people a reason to stay connected with your business**
+Preview: Not everyone is ready to buy today. Make it easy to stay in touch.
+Hi {{name}},
+Most people who visit your website or profile aren't ready to buy that day. If the only option you give them is "contact us now", the rest simply leave, and you may never see them again.
+A better approach is to offer something useful in exchange for staying in touch. For example:
+- A short checklist or guide related to your service
+- A price guide or "what to expect" sheet
+- A short email series, like this one
+- A small first-time offer or free consultation
+The key is that it's genuinely helpful on its own. It should solve a small problem or answer a question your customers often have.
+Once someone has signed up, you have a way to keep showing up with useful information until they're ready. That's far more reliable than hoping they remember you months later.
+Think about one simple resource you could offer. Often it's something you already explain to customers over and over.
+Tomorrow: why your existing customers are still one of your best marketing channels.
+
+**Day 10. Subject: Why your existing customers are still an important part of your marketing**
+Preview: The easiest customer to win is one you already have.
+Hi {{name}},
+A lot of marketing effort goes into finding new customers. Meanwhile, the people who already know and trust you often hear nothing after the job is done.
+Your existing customers can bring repeat business, referrals and reviews, and they're far easier to reach than strangers. They just need to be remembered.
+A few simple ways to stay relevant after a sale:
+- Follow up a week or two later to check everything is going well
+- Ask for a review or referral while the experience is still fresh
+- Send occasional useful updates, tips or reminders related to what they bought
+- Let them know first about new services or offers
+None of this needs to be pushy. It's simply staying in touch like a business that cares about how things turned out.
+A lot of this can also be automated, such as a follow-up email a few days after a job. It goes out on time even when you're busy.
+Tomorrow: what to say to people who aren't ready to buy yet.
+
+**Day 11. Subject: What should your marketing say to someone who's not ready to buy yet?**
+Preview: Helpful beats pushy, every time.
+Hi {{name}},
+Most of your audience isn't ready to buy right now. They might be researching, comparing options or waiting for the right time.
+If all your marketing says is "buy now" or "book today", it'll feel irrelevant to them, and they'll tune out.
+For people who aren't ready yet, your marketing should help them:
+- Understand their problem better
+- Know what good looks like and what to avoid
+- See how others in their position solved it
+- Get to know how you think and work
+This is sometimes called nurturing, but really it's just being useful consistently. When they are ready, you're the business they already trust.
+A good balance to aim for: most of what you share should help or educate, and only some of it should ask for something. You can still mention your services. Just let the useful content do most of the work.
+That's the end of part three. Tomorrow we start the final part: how all of this works together as one marketing system.
+
+#### Build a better marketing system
+
+**Day 12. Subject: Your marketing should work together, not separately**
+Preview: Social, video, website and email work best as one system.
+Hi {{name}},
+Many businesses treat each part of their marketing as its own project. Social media is one thing, the website is another, email happens occasionally and video is "something we should do more of".
+The problem is that they end up pulling in different directions, and each one has to start from scratch.
+When they work together, each piece supports the next:
+- Social media and video get attention and build familiarity
+- Your website answers questions and builds trust
+- Email keeps people engaged until they're ready
+- Reviews and customer stories back it all up
+One idea can travel through all of them. A customer question becomes a short video, the video becomes a post, the answer goes into your website FAQ, and the tip goes into your next email.
+That's how you get more from less. You're not creating more content, you're getting more use out of each piece.
+Have a look at your own marketing this week: is there one goal all of it is pointing towards?
+Tomorrow: what consistent marketing actually looks like behind the scenes.
+
+**Day 13. Subject: What does consistent marketing actually look like behind the scenes?**
+Preview: Consistency comes from a system, not motivation.
+Hi {{name}},
+Consistent marketing can look effortless from the outside. Behind the scenes, it almost always comes from a system rather than motivation.
+Here's roughly what keeps it running:
+- Planning: a content calendar built around your goals and seasons
+- Production: filming, writing and designing in batches rather than every day
+- Editing: turning raw material into clear, polished posts and videos
+- Organisation: a place for files, ideas and approvals so nothing gets lost
+- Systems: scheduling tools and automations that publish, follow up and remind on time
+- Review: checking what worked each month and adjusting
+When these pieces are in place, marketing stops being a daily decision and becomes a routine. You know what's going out, when, and why.
+Most owners don't struggle because they lack ideas. They struggle because there's no system around those ideas, and the business always comes first.
+That's normal. It's also why so many businesses get help with exactly this part.
+Tomorrow is the last email in this series.
+
+**Day 14. Subject: You don't have to figure out your marketing alone**
+Preview: The last email in the series, and an open invitation.
+Hi {{name}},
+This is the last email in the series. Over the past two weeks we've covered understanding your customers, presenting your business clearly, turning attention into enquiries, and building a system that keeps it all running.
+If you've tried even a few of these ideas, your marketing is already in a better place.
+I also know that knowing what to do and having the time to do it are two very different things. Running a business takes most of your attention, and marketing is often the first thing to slip.
+That's the part I help with. I work with business owners as a hands-on marketing partner: planning, social media, video editing, design, and the systems and automations that keep it consistent, so your marketing runs without you having to run it.
+If you'd like to talk through where your marketing is now and what's getting in the way, you can book a free discovery call here: https://workwithbalzee.com/book
+No pressure and no hard sell. Or just reply to this email and tell me your biggest marketing challenge. I read every reply.
+From here, I'll send one useful email a month.
 ### Monthly (days 30–180, one each)
 
 **Monthly 1. Subject: A small marketing fix you can make this week**

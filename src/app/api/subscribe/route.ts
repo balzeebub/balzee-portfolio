@@ -11,7 +11,7 @@ function clean(value: unknown, max: number): string {
 
 /**
  * Popup sign-up. Adds the visitor to the LEADS list in Brevo, whose
- * automation sends the 2-week series and then the monthly emails.
+ * automation sends the 14-day daily series and then the monthly emails.
  * Consent must be explicit: the request is refused without it.
  */
 export async function POST(request: Request) {

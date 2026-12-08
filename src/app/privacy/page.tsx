@@ -45,7 +45,7 @@ const sections: { heading: string; body: React.ReactNode }[] = [
     body: (
       <ul>
         <li>
-          If you sign up: a free 2-week email series (four lessons), then about
+          If you sign up: a free 14-day email series (one short email a day), then about
           one email a month for six months.
         </li>
         <li>
