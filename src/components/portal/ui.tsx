@@ -103,7 +103,7 @@ export function PortalShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="relative overflow-x-clip pt-32 pb-28 md:pt-40 md:pb-32">
+    <div className="relative overflow-x-clip pt-10 pb-24 md:pt-14 md:pb-28">
       <Container>
         <div className="mx-auto w-full max-w-[60rem]">
           <div className="mb-10 flex items-center justify-between gap-4">

@@ -26,6 +26,7 @@ import { site } from "@/lib/site";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SignupPopup } from "@/components/layout/SignupPopup";
+import { HideOnPortal } from "@/components/layout/HideOnPortal";
 
 const title = `${site.brand} — ${site.role}`;
 
@@ -141,11 +142,15 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <Navbar />
+        <HideOnPortal>
+          <Navbar />
+        </HideOnPortal>
         <main id="main" className="flex-1">
           {children}
         </main>
-        <Footer />
+        <HideOnPortal>
+          <Footer />
+        </HideOnPortal>
         <SignupPopup />
       </body>
     </html>

@@ -67,7 +67,7 @@ export default async function PortalPage({
 
 function SignIn({ expired }: { expired: boolean }) {
   return (
-    <div className="relative overflow-x-clip pt-32 pb-28 md:pt-40 md:pb-32">
+    <div className="relative overflow-x-clip pt-10 pb-24 md:pt-14 md:pb-28">
       <Container>
         <div className="mx-auto w-full max-w-[34rem]">
           <span className="text-[0.8125rem] uppercase tracking-[0.14em] text-accent">
