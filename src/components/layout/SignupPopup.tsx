@@ -15,7 +15,7 @@ import { ArrowRight, Check, Loader2, X } from "lucide-react";
 
 const STORAGE_KEY = "balzee:signup";
 const DELAY_MS = 1_500;
-const HIDDEN_ON = ["/book", "/privacy"];
+const HIDDEN_ON = ["/book", "/privacy", "/portal"];
 
 type Stored = { state: "subscribed"; at: number };
 
