@@ -135,7 +135,7 @@ export function SignupPopup() {
                 Get your marketing off your plate, without hiring a team.
               </p>
               <p className="mt-2 text-[0.8125rem] leading-relaxed text-fg-muted">
-                One short marketing tip a day for 14 days, then one useful email a
+                One hands-on marketing fix a day for 14 days, with examples to copy, then one useful email a
                 month. Unsubscribe any time.
               </p>
 
