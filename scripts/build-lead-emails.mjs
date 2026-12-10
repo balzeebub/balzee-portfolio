@@ -193,6 +193,39 @@ function progress(day) {
   return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>${cells}</tr></table>`;
 }
 
+/** Bal's signature card, rebuilt from D:\signature.png so the links are live. */
+const SIG = {
+  name: "Jhen Mer Balderama",
+  role: "Marketing &amp; Content Specialist",
+  services: "Virtual Assistance &nbsp;&bull;&nbsp; Social Media &nbsp;&bull;&nbsp; Video Editing",
+  phone: "+63 991 105 0131",
+  phoneHref: "+639911050131",
+  email: "jmbalderama019@gmail.com",
+  photo: `${SITE}/email/bal-photo.png`,
+};
+
+function signature() {
+  const row = (icon, html) =>
+    `<tr><td width="24" valign="middle" style="padding:3px 0;font-family:${FONT};font-size:13px;color:${C.accent}">${icon}</td><td valign="middle" style="padding:3px 0;font-family:${FONT};font-size:14px;line-height:1.4">${html}</td></tr>`;
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:separate"><tr><td style="background:#0b0b0b;border-radius:14px;padding:20px 20px">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
+<td valign="middle" width="100" style="padding-right:18px;border-right:1px solid #2a2a2a"><img src="${SIG.photo}" width="92" height="92" alt="Bal" style="display:block;border:0;width:92px;height:92px;border-radius:46px"></td>
+<td valign="middle" style="padding-left:18px">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
+<td style="font-family:${FONT};font-size:19px;line-height:1.2;font-weight:800;color:#ffffff">${SIG.name}</td>
+<td align="right" valign="top" width="60"><div style="width:52px;height:6px;border-radius:3px;background:${C.accent};font-size:0;line-height:0">&nbsp;</div></td>
+</tr></table>
+<p style="margin:4px 0 8px;font-family:${FONT};font-size:14px;color:${C.accent}">${SIG.role}</p>
+<p style="margin:0 0 8px;font-family:${FONT};font-size:12px;line-height:1.5;color:#a8a8a8"><span style="color:${C.accent}">&#9656;</span>&nbsp; ${SIG.services}</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+${row("&#9742;", `<a href="tel:${SIG.phoneHref}" style="color:#ffffff;text-decoration:none">${SIG.phone}</a>`)}
+${row("&#9993;", `<a href="mailto:${SIG.email}" style="color:#ffffff;text-decoration:none">${SIG.email}</a>`)}
+${row("&#8599;", `<a href="${SITE}" style="color:${C.accent};text-decoration:none">workwithbalzee.com</a>`)}
+</table>
+</td></tr></table>
+</td></tr></table>`;
+}
+
 function renderEmail(e) {
   const blocks = toBlocks(e.lines);
   const body = blocks.map(renderBlock).join("\n");
@@ -225,11 +258,8 @@ ${progress(e.day)}
 ${body}
 </td></tr>
 
-<tr><td style="background:#ffffff;border-radius:0 0 18px 18px;padding:10px 28px 28px">
-<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-<td valign="middle" width="40"><img src="${SITE}/branding/png/balzee-mark-light.png" width="26" alt="" style="display:block;border:0;width:26px;height:auto"></td>
-<td valign="middle" style="font-family:${FONT};font-size:15px;line-height:1.45;color:${C.text}"><strong>Bal</strong><br><span style="color:${C.muted};font-size:13px">Marketing Virtual Assistant &middot; <a href="${SITE}" style="color:${C.muted};text-decoration:none">workwithbalzee.com</a></span></td>
-</tr></table>
+<tr><td style="background:#ffffff;border-radius:0 0 18px 18px;padding:12px 20px 20px">
+${signature()}
 </td></tr>
 
 <tr><td align="center" style="padding:22px 20px 0;font-family:${FONT};font-size:12px;line-height:1.6;color:${C.subtle}">
@@ -254,7 +284,12 @@ const previews = [];
 for (const e of emails) {
   const html = renderEmail(e);
   writeFileSync(join(outDir, `day-${String(e.day).padStart(2, "0")}.html`), html);
-  const sample = html.replaceAll(NAME_TAG, "there").replaceAll(UNSUB_TAG, "#");
+  // The photo only exists on the live site after deploy, so the preview
+  // points at the copy in public/.
+  const sample = html
+    .replaceAll(NAME_TAG, "there")
+    .replaceAll(UNSUB_TAG, "#")
+    .replaceAll(SIG.photo, "../../../public/email/bal-photo.png");
   previews.push(
     `<section id="d${e.day}"><div class="meta"><b>Day ${e.day}</b> · ${esc(e.subject)}<br><span>Preview text: ${esc(e.preview)}</span></div><iframe loading="lazy" srcdoc="${esc(sample)}"></iframe></section>`,
   );
