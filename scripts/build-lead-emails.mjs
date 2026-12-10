@@ -30,7 +30,7 @@ const outDir = join(root, "docs/emails/leads-series");
 
 const SITE = "https://workwithbalzee.com";
 const LOGO = `${SITE}/branding/png/balzee-logo-horizontal-compact-dark.png`;
-const NAME_TAG = '{{ contact.FIRSTNAME | default : "there" }}';
+const NAME_TAG = '{{ contact.FIRSTNAME | default: "there" }}';
 const UNSUB_TAG = "{{ unsubscribe }}";
 
 const C = {
